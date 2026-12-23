@@ -27,14 +27,12 @@ import GridCards from "../../components/GridCards.astro"
   {
     label: "今まで",
     big: "0〜4時",
-    bar: [[0, 4]],
     lines: ["に少しでも走れば、全走行分が30%割引", "判定は入口か出口の通過時刻", "料金所でその場で割引"],
     note: "登録いらない",
   },
   {
     label: "2027年2月4日から",
     big: "22〜5時",
-    bar: [[22, 5]],
     accent: true,
     lines: ["に走った分だけ30%還元", "判定は入口通過時刻（2月4日0時以降の流入から新制度）", "料金所では割引前を請求、翌月20日に還元"],
     note: "ETCマイレージ事前登録が必須（登録前の走行は対象外）",
@@ -50,9 +48,9 @@ import GridCards from "../../components/GridCards.astro"
 長距離割引も同じ日に拡充（NEXCO対距離区間のみ）。
 
 <RowList rows={[
-  { left: "400〜600km", right: "40%", bar: 80 },
-  { left: "600〜800km", right: "45%", bar: 90 },
-  { left: "800km超", right: "50%", bar: 100 },
+  { left: "400〜600km", right: "40%" },
+  { left: "600〜800km", right: "45%" },
+  { left: "800km超", right: "50%" },
 ]} />
 
 詳しくは[深夜割引のガイド](/guide/midnight-discount/)と[NEXCO東日本の公式ページ](https://www.driveplaza.com/etc/dis/etc_dis_night/)へ。

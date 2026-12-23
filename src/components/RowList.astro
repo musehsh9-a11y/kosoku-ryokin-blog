@@ -1,10 +1,8 @@
 ---
-// 行リスト（左: 条件 / 右: 結果を大きく）。bar を付けると右の下に割合バーが出る。
+// 行リスト（左: 条件 / 右: 結果を大きく）。
 interface Row {
   left: string
   right: string
-  /** 割合バーの幅（%）。割引率の比較用 */
-  bar?: number
 }
 interface Props {
   rows: Row[]
@@ -17,9 +15,6 @@ const { rows } = Astro.props
       <span class="dc-row-left">{r.left}</span>
       <span class="dc-row-right">
         {r.right}
-        {r.bar != null && (
-          <span class="dc-bar" aria-hidden="true"><span class="dc-bar-fill" style={`width:${r.bar}%`}></span></span>
-        )}
       </span>
     </div>
   ))}
