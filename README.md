@@ -16,6 +16,7 @@ kosoku-ryokin.com/blog/ 配下のブログ（Astro）。本体（routesearch-web
 - `src/pages/blog/sitemap.xml.ts` — `/blog/sitemap.xml`
 - `src/pages/404.astro` — 404ページ
 - `scripts/check-output.mjs` — ビルド出力の機械比較（移行・記事追加の前後で意図しない差分がないか検査）
+- `scripts/nearby.mjs` — 周辺施設（温泉／スーパー／ガソリンスタンド＋直線距離）の候補生成。施設名でOSM（Nominatim）を検索して座標を取り、Overpass APIで最寄り候補を出す。OSMは登録漏れ・閉店情報の古さがあるため、記事に載せる前に施設の実在を公式サイト等で確認する。データは© OpenStreetMap contributors（ODbL）
 - `scripts/convert-legacy-article.py` — 旧形式（素HTML＋posts.json）からMDXへの一回限りの変換スクリプト（旧ファイルはgit履歴にのみ残る）
 
 ## 記事の追加
@@ -24,6 +25,7 @@ kosoku-ryokin.com/blog/ 配下のブログ（Astro）。本体（routesearch-web
 2. 本文はMarkdown。地域などの区切りは `## 見出し`（目次に自動で入る）
 3. キャンプ場カードは `import SpotCard from "../../components/SpotCard.astro"` して、施設データをpropsで渡す。見出し・目次・マップリンク・公式リンクは自動生成されるので書かない
    - 必須props: index（通し番号）/ name / officialUrl / place / badges / rows（期間・予約・料金内訳など可変行）/ address / nearestIc / nearby / checked
+   - nearby（温泉／スーパー／ガソリンスタンド＋直線距離）は `node scripts/nearby.mjs --name "<施設名>" --address "<住所>"` で候補を出し、実在を確認してから書く。近くにスーパーがない場合のみコンビニ代替＋その旨の注記
    - 任意props: image（src / alt / width / height。寸法は実ファイルで確認して書く）/ credit
 4. `npm run build` で `dist/blog/` に生成される。一覧・sitemap・目次・JSON-LDは自動で追随する
 5. 既存記事に影響がないか確認したい場合は、変更前の `dist/` を退避してから `node scripts/check-output.mjs <旧dist> dist` を実行する
