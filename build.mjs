@@ -11,12 +11,27 @@ const posts = JSON.parse(await readFile("posts.json", "utf8"))
 
 const css = `
 *{box-sizing:border-box}body{margin:0;background:#f7f8fa;color:#1e293b;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+/* ヘッダー・フッターは本体 routesearch-web の site-shell.tsx と同じ見た目 */
+.app-strip{position:sticky;top:0;z-index:40;border-bottom:1px solid #e2e8f0;background:#fff}
+.app-strip .inner{max-width:1024px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:12px}
+.app-strip img{width:36px;height:36px;flex:none;border-radius:4px}
+.app-strip .t{min-width:0;flex:1;line-height:1.25}
+.app-strip .t b{display:block;font-size:14px;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app-strip .t span{display:block;font-size:11px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app-strip .cta{flex:none;background:#0f2a52;color:#fff;text-decoration:none;font-size:14px;font-weight:700;padding:8px 14px;border-radius:2px}
+.app-strip .cta:hover{opacity:.85}
 .site-header{background:#fff;box-shadow:0 1px 4px rgba(15,42,82,.12)} .site-header .bar{height:4px;background:#0f2a52}
 .site-header .inner{max-width:1024px;margin:0 auto;padding:0 16px;height:64px;display:flex;align-items:center;gap:12px}
-.site-header .logo{font-size:18px;font-weight:700;color:#0f2a52;text-decoration:none}
-.site-header nav{margin-left:auto;display:flex;font-size:14px;font-weight:700}
-.site-header nav a{color:#334155;text-decoration:none;padding:8px 12px;border-radius:6px}
-.site-header nav a:hover{background:#f1f5f9}
+.site-header .logo{display:flex;align-items:center;gap:10px;min-width:0;text-decoration:none}
+.site-header .logo img{width:40px;height:40px;flex:none;border-radius:6px}
+.site-header .logo .t{min-width:0}
+.site-header .logo .name{display:block;font-size:18px;font-weight:700;line-height:1.25;letter-spacing:-.025em;color:#0f2a52;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.site-header .logo .sub{display:none;font-size:11px;line-height:1.25;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.site-header nav{margin-left:auto;display:flex;flex:none;align-items:center;font-size:14px;font-weight:700}
+.site-header nav a{color:#334155;text-decoration:none;padding:8px 12px;border-radius:6px;white-space:nowrap}
+.site-header nav a:hover{background:#f1f5f9;color:#2563eb}
+@media(max-width:639px){.site-header .inner{gap:8px}.site-header nav a{padding:8px 7px}}
+@media(min-width:640px){.site-header .logo .sub{display:block}}
 main{max-width:768px;margin:0 auto;padding:20px 16px 48px}
 .breadcrumb{font-size:12px;color:#64748b;margin:0 0 12px} .breadcrumb a{color:#64748b;text-decoration:none}
 h1{border-left:4px solid #2563eb;padding-left:10px;color:#0f2a52;font-size:22px;line-height:1.4;margin:0 0 16px}
@@ -40,8 +55,18 @@ main a{color:#2563eb;font-weight:700;font-size:14px;text-decoration:none}
 .post-list .d{font-size:13px;color:#475569;line-height:1.6;display:block;margin-top:4px;font-weight:400}
 .post-list time{font-size:12px;color:#94a3b8}
 footer{background:#0f2a52;color:#cbd5e1;margin-top:0}
-footer .inner{max-width:1024px;margin:0 auto;padding:32px 16px;font-size:12px;line-height:1.7}
-footer a{color:#fff;text-decoration:none;font-weight:700}
+footer .inner{max-width:1024px;margin:0 auto;padding:40px 16px;display:grid;gap:32px}
+footer .brand{max-width:576px}
+footer .brand .name{margin:0;font-size:16px;font-weight:700;color:#fff}
+footer .brand p{margin:8px 0 0;font-size:12px;line-height:1.625}
+footer nav{font-size:14px}
+footer nav .menu-title{margin:0;font-weight:700;color:#fff}
+footer nav ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+footer nav a{color:#cbd5e1;text-decoration:none}
+footer nav a:hover{color:#fff;text-decoration:underline}
+footer .copy{border-top:1px solid rgba(255,255,255,.1)}
+footer .copy p{max-width:1024px;margin:0 auto;padding:12px 16px;font-size:11px;color:#94a3b8}
+@media(min-width:640px){footer .inner{grid-template-columns:1fr auto}}
 .post-meta{font-size:13px;color:#64748b;margin:-6px 0 14px}
 .toc{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:14px 16px;margin:0 0 20px}
 .toc .toc-title{font-size:14px;font-weight:700;color:#0f2a52;margin:0 0 8px}
@@ -80,16 +105,38 @@ ${ld}<style>${css}</style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GA_ID}')</script>
 </head><body>
-<header class="site-header"><div class="bar"></div><div class="inner">
-<a class="logo" href="/">高速料金計算</a>
-<nav><a href="/">料金検索</a><a href="/ic/">IC一覧</a><a href="/guide/">解説記事</a><a href="/blog/">ブログ</a></nav>
-</div></header>
+<header>
+<section class="app-strip" aria-label="アプリの紹介"><div class="inner">
+<img src="/icon.png" alt="" width="36" height="36">
+<span class="t"><b>高速料金計算アプリ</b><span>ETC・通常・ガソリン代・割り勘をまとめて計算</span></span>
+<a class="cta" href="https://apps.apple.com/jp/app/id6458345949" target="_blank" rel="noopener noreferrer">アプリを使う ›</a>
+</div></section>
+<div class="site-header"><div class="bar"></div><div class="inner">
+<a class="logo" href="/"><img src="/icon.png" alt="高速料金計算のアイコン" width="40" height="40"><span class="t"><span class="name">高速料金計算</span><span class="sub">ETC・通常料金とガソリン代をまとめて計算</span></span></a>
+<nav aria-label="メインメニュー"><a href="/">料金検索</a><a href="/ic/">IC一覧</a><a href="/blog/">ブログ</a></nav>
+</div></div>
+</header>
 <main>
 ${breadcrumb}
 ${body}
 </main>
-<footer><div class="inner"><a href="/">高速料金計算</a><br>
-表示される料金・距離・所要時間は目安です。正確な情報は各道路事業者・施設の公式サイトをご確認ください。</div></footer>
+<footer><div class="inner">
+<div class="brand"><p class="name">高速料金計算</p>
+<p>表示される料金・距離・所要時間は目安です。実際の料金は走行経路や割引の適用条件によって変わる場合があります。正確な情報は各道路事業者の公式サイトをご確認ください。地名検索にはOpenStreetMap（Nominatim）を利用しています。© OpenStreetMap contributors</p></div>
+<nav aria-label="フッターメニュー"><p class="menu-title">メニュー</p><ul>
+<li><a href="/">高速料金を計算する</a></li>
+<li><a href="/ic/">主要ICの料金一覧</a></li>
+<li><a href="/city/">都市別の高速料金</a></li>
+<li><a href="/guide/">ETC割引・高速料金の解説記事</a></li>
+<li><a href="/blog/">車旅・無料キャンプ場ブログ</a></li>
+<li><a href="/widget/">料金計算ウィジェット（無料埋め込み）</a></li>
+<li><a href="/about/">運営者情報・出典・免責事項</a></li>
+<li><a href="/privacy/">プライバシーポリシー</a></li>
+<li><a href="/legal/terms/">高速料金API 利用規約</a></li>
+<li><a href="/legal/tokushoho/">特定商取引法に基づく表記</a></li>
+</ul></nav>
+</div>
+<div class="copy"><p>© 高速料金計算</p></div></footer>
 </body></html>
 `
 }
