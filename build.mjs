@@ -85,6 +85,7 @@ function layout({ title, description, canonical, body, breadcrumb, ogType = "art
   const head = noindex
     ? `<meta name="robots" content="noindex">`
     : `<link rel="canonical" href="${canonical}">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta property="og:type" content="${ogType}">
 <meta property="og:site_name" content="高速料金計算">
 <meta property="og:title" content="${title}">
@@ -203,6 +204,15 @@ await writeFile(
       "高速料金計算のブログ。車で行ける無料キャンプ場など、車でのお出かけ・車旅に役立つ情報を、自治体などの公式ページで確認してまとめています。",
     ogType: "website",
     canonical: `${SITE}/blog/`,
+    image: `${SITE}/opengraph-image`,
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "高速料金計算", item: `${SITE}/` },
+        { "@type": "ListItem", position: 2, name: "ブログ", item: `${SITE}/blog/` },
+      ],
+    },
     breadcrumb: `<p class="breadcrumb"><a href="/">高速料金計算</a> › ブログ</p>`,
     body: listBody,
   }),
