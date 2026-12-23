@@ -1,0 +1,22 @@
+---
+// 小カードのグリッド（都市高速など、並列の対象用）。スマホでは2列→1列。
+interface Item {
+  title: string
+  big: string
+  count?: number
+  lines: string[]
+}
+interface Props {
+  items: Item[]
+}
+const { items } = Astro.props
+---
+<div class="dc-grid dc-reveal">
+  {items.map((it) => (
+    <div class="dc-card">
+      <p class="dc-label">{it.title}</p>
+      <p class="dc-big dc-big-sm">{it.count != null ? <span data-count={it.count}>{it.big}</span> : it.big}</p>
+      {it.lines.map((l) => <p class="dc-line">{l}</p>)}
+    </div>
+  ))}
+</div>

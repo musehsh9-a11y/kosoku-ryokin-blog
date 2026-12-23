@@ -1,0 +1,17 @@
+---
+// 大きな数字＋項目リストのカード（休日割引・平日朝夕・マイレージ用）。
+interface Props {
+  big: string
+  count?: number
+  bigLabel: string
+  rows: [string, string][]
+}
+const { big, count, bigLabel, rows } = Astro.props
+---
+<div class="dc-info dc-reveal">
+  <div class="dc-info-head">
+    <p class="dc-big">{count != null ? <span data-count={count}>{big}</span> : big}</p>
+    <p class="dc-label">{bigLabel}</p>
+  </div>
+  <dl>{rows.map(([dt, dd]) => <div><dt>{dt}</dt><dd>{dd}</dd></div>)}</dl>
+</div>

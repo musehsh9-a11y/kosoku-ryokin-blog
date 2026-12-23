@@ -71,3 +71,39 @@ main ul{font-size:15px;line-height:1.8;margin:0 0 14px;padding-left:22px}
 main table{border-collapse:collapse;width:100%;font-size:14px;margin:0 0 16px;background:#fff}
 main th,main td{border:1px solid #e2e8f0;padding:8px 10px;text-align:left;line-height:1.6}
 main th{background:#f1f5f9;color:#0f2a52}
+
+/* 割引解説カード（CompareCards / RowList / InfoCard / GridCards） */
+.dc-compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}
+.dc-card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:14px}
+.dc-card.dc-accent{border:2px solid #2563eb}
+.dc-label{font-size:12px;font-weight:700;color:#64748b;margin:0}
+.dc-accent .dc-label{color:#2563eb}
+.dc-big{font-size:30px;font-weight:800;color:#0f2a52;line-height:1.2;margin:4px 0 8px}
+.dc-big-sm{font-size:22px}
+.dc-line{font-size:14px;line-height:1.6;margin:0 0 4px}
+.dc-note{font-size:12px;color:#64748b;margin:8px 0 0}
+.dc-accent .dc-note{color:#1e293b;font-weight:700}
+.dc-timebar{position:relative;height:8px;background:#e2e8f0;border-radius:4px;margin:0 0 10px;overflow:hidden}
+.dc-timebar-fill{position:absolute;top:0;height:100%;background:#2563eb;border-radius:4px;transform-origin:left}
+.dc-rows{display:grid;gap:6px;margin:0 0 16px}
+.dc-row{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 14px}
+.dc-row-left{font-size:14px}
+.dc-row-right{font-size:16px;font-weight:800;color:#0f2a52;text-align:right}
+.dc-bar{display:block;height:6px;background:#e2e8f0;border-radius:3px;margin-top:6px;width:120px;margin-left:auto;overflow:hidden}
+.dc-bar-fill{display:block;height:100%;background:#2563eb;border-radius:3px;transform-origin:left}
+.dc-info{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;margin:0 0 16px}
+.dc-info-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.dc-info-head .dc-big{margin:0}
+.dc-info dl{margin:8px 0 0}
+.dc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}
+@media(max-width:479px){.dc-compare,.dc-grid{grid-template-columns:1fr}}
+/* 控えめなアニメーション: スクロールでフェードイン、バーが伸びる。対応ブラウザのみ、非対応は通常表示 */
+@supports (animation-timeline:view()){
+  .dc-reveal{animation:dc-in linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
+  .dc-timebar-fill,.dc-bar-fill{animation:dc-grow linear both;animation-timeline:view();animation-range:entry 10% entry 60%}
+}
+@keyframes dc-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes dc-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){
+  .dc-reveal,.dc-timebar-fill,.dc-bar-fill{animation:none}
+}

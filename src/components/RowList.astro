@@ -1,0 +1,27 @@
+---
+// 行リスト（左: 条件 / 右: 結果を大きく）。bar を付けると右の下に割合バーが出る。
+interface Row {
+  left: string
+  right: string
+  count?: number
+  /** 割合バーの幅（%）。割引率の比較用 */
+  bar?: number
+}
+interface Props {
+  rows: Row[]
+}
+const { rows } = Astro.props
+---
+<div class="dc-rows dc-reveal">
+  {rows.map((r) => (
+    <div class="dc-row">
+      <span class="dc-row-left">{r.left}</span>
+      <span class="dc-row-right">
+        {r.count != null ? <span data-count={r.count}>{r.right}</span> : r.right}
+        {r.bar != null && (
+          <span class="dc-bar" aria-hidden="true"><span class="dc-bar-fill" style={`width:${r.bar}%`}></span></span>
+        )}
+      </span>
+    </div>
+  ))}
+</div>

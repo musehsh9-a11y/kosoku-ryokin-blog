@@ -1,0 +1,31 @@
+---
+// data-count の数字を、画面に入った時に0からカウントアップする小さなスクリプト。
+// 初期表示は最終値そのまま（JSなしでも正しい数字が出る）。
+// prefers-reduced-motion では何もしない。
+---
+<script>
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue
+          io.unobserve(e.target)
+          const el = e.target as HTMLElement
+          const target = Number(el.dataset.count)
+          const m = (el.textContent ?? "").match(/^(.*?)(\d[\d,]*)(.*)$/)
+          const prefix = m?.[1] ?? ""
+          const suffix = m?.[3] ?? ""
+          const start = performance.now()
+          const tick = (now: number) => {
+            const p = Math.min((now - start) / 800, 1)
+            el.textContent = prefix + Math.round(target * p).toLocaleString() + suffix
+            if (p < 1) requestAnimationFrame(tick)
+          }
+          requestAnimationFrame(tick)
+        }
+      },
+      { threshold: 0.4 },
+    )
+    document.querySelectorAll("[data-count]").forEach((el) => io.observe(el))
+  }
+</script>

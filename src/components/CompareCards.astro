@@ -1,0 +1,44 @@
+---
+// 左右対比カード（例: 深夜割引の今まで / 2027年から）。
+// big は大きな数字、bar は24時間バーの点灯区間 [開始時, 終了時]（22→5のような跨ぎも可）。
+interface Item {
+  label: string
+  big: string
+  /** カウントアップ対象の数値。big の先頭の数字部分と一致させる */
+  count?: number
+  lines: string[]
+  note?: string
+  accent?: boolean
+  bar?: [number, number][]
+}
+interface Props {
+  items: [Item, Item]
+}
+const { items } = Astro.props
+const segments = (bar: [number, number][]) =>
+  bar.flatMap(([from, to]) =>
+    from < to
+      ? [{ left: (from / 24) * 100, width: ((to - from) / 24) * 100 }]
+      : [
+          { left: (from / 24) * 100, width: ((24 - from) / 24) * 100 },
+          { left: 0, width: (to / 24) * 100 },
+        ],
+  )
+---
+<div class="dc-compare dc-reveal">
+  {items.map((it) => (
+    <div class={it.accent ? "dc-card dc-accent" : "dc-card"}>
+      <p class="dc-label">{it.label}</p>
+      <p class="dc-big">{it.count != null ? <span data-count={it.count}>{it.big}</span> : it.big}</p>
+      {it.bar && (
+        <div class="dc-timebar" aria-hidden="true">
+          {segments(it.bar).map((s) => (
+            <span class="dc-timebar-fill" style={`left:${s.left}%;width:${s.width}%`}></span>
+          ))}
+        </div>
+      )}
+      {it.lines.map((l) => <p class="dc-line">{l}</p>)}
+      {it.note && <p class="dc-note">{it.note}</p>}
+    </div>
+  ))}
+</div>
