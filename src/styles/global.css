@@ -37,6 +37,7 @@ h2{color:#0f2a52;font-size:18px;margin:28px 0 12px}
 h3{margin:10px 0 2px;font-size:17px;color:#0f2a52} .place{margin:0;color:#64748b;font-size:13px}
 dl{margin:12px 0} dl div{display:flex;gap:12px;padding:6px 0;border-top:1px solid #f1f5f9;font-size:14px}
 dt{width:84px;flex:none;color:#64748b;font-weight:700} dd{margin:0}
+dd ul.nearby{margin:0;padding-left:18px} dd ul.nearby li{line-height:1.7}
 main a{color:#2563eb;font-weight:700;font-size:14px;text-decoration:none}
 .post-list{background:#fff;border:1px solid #e2e8f0;border-radius:8px;overflow:hidden}
 .post-list a{display:block;padding:16px;color:#1e293b;border-top:1px solid #f1f5f9}
