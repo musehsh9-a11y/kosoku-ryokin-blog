@@ -31,3 +31,13 @@ kosoku-ryokin.com/blog/ 配下のブログ（Astro）。本体（routesearch-web
 ## デプロイ
 
 `main` へpushすると `.github/workflows/deploy.yml` が自動でビルド・デプロイする（Secrets: `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID`、2026-12-23にroutesearch-webから暗号化移行）。本体のビルドは走らない。
+
+## 写真の自動収集
+
+記事カードの実物写真候補は `scripts/photos.mjs` で Wikimedia Commons から集める（AI生成画像は使わない）。
+
+- `node scripts/photos.mjs --mdx src/content/blog/<slug>.mdx` — 記事内の全カード分をまとめて候補提示
+- `node scripts/photos.mjs --name "道の駅かさま" --address "茨城県笠間市手越22-1"` — 1件だけ
+- 採用ライセンスは CC0 / Public domain / CC BY / CC BY-SA のみ（NC・ND・不明は除外）
+- 候補は自動採用せず、ファイルページで施設そのものか目視確認してから、出力の image / credit props を貼る
+- 検証結果は `scripts/photos-validation-20261223.md`
