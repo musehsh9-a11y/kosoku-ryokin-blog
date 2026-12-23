@@ -30,6 +30,4 @@ kosoku-ryokin.com/blog/ 配下のブログ（Astro）。本体（routesearch-web
 
 ## デプロイ
 
-Cloudflareのトークンは現在 routesearch-web のSecretsにしか無いため、当面は routesearch-web の workflow `deploy-blog.yml`（workflow_dispatch）からこのリポジトリをチェックアウトしてデプロイする。本体のビルドは走らない。
-
-このリポジトリに `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID` を登録すれば、`.github/workflows/deploy.yml` のpushトリガーで完結する。
+`main` へpushすると `.github/workflows/deploy.yml` が自動でビルド・デプロイする（Secrets: `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID`、2026-12-23にroutesearch-webから暗号化移行）。本体のビルドは走らない。
