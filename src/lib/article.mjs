@@ -15,11 +15,12 @@ export function processArticle(raw, p) {
   let sec = 0
   const toc = []
   let lastSpot = ""
-  let body = raw.replace(/<h([23])>([^<]+)<\/h\1>/g, (m, lv, text) => {
+  let body = raw.replace(/<h([23])>([\s\S]*?)<\/h\1>/g, (m, lv, inner) => {
+    const text = inner.replace(/<[^>]+>/g, "")
     const id = lv === "2" ? `sec-${++sec}` : `spot-${text.match(/^\d+/)?.[0] ?? toc.length}`
     if (lv === "3") lastSpot = text.replace(/^\d+\.\s*/, "")
     toc.push({ lv, id, text })
-    return `<h${lv} id="${id}">${text}</h${lv}>`
+    return `<h${lv} id="${id}">${inner}</h${lv}>`
   })
   // 公式リンク: 直前のキャンプ場名でアンカーテキストを個別化
   const spots = toc.filter((t) => t.lv === "3").map((t) => t.text.replace(/^\d+\.\s*/, ""))
