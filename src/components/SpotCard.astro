@@ -1,0 +1,36 @@
+---
+// キャンプ場カード。記事（MDX）側は施設データを props で渡すだけ。
+// 見出し（公式リンク付き・id=spot-<index>）は remark-spot-heading が
+// index / name / officialUrl から生成して slot に入れる。
+// 住所のGoogleマップ検索リンクと下の公式リンク文言はここで自動生成する。
+interface Props {
+  index: number
+  name: string
+  officialUrl: string
+  place: string
+  badges: { label: string; accent?: boolean }[]
+  /** 期間・予約・料金内訳など、施設ごとに有無が変わる行。住所以降の固定行は別props */
+  rows: [string, string][]
+  address: string
+  nearestIc: string
+  nearby: string[]
+  /** 料金確認日の表示文字列（例: 2026年12月23日（公式ページ）） */
+  checked: string
+  image?: { src: string; alt: string; width: number; height: number }
+  credit?: string
+}
+const { name, officialUrl, place, badges, rows, address, nearestIc, nearby, checked, image, credit } =
+  Astro.props
+// 住所だけだとピンがずれるため、施設名＋住所で検索する
+const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${name} ${address}`)}`
+---
+<article class={image ? "card" : "card nophoto"}>
+{image && <div class="ph"><img src={image.src} width={image.width} height={image.height} alt={image.alt} loading="lazy"></div>}
+<div class="body">
+<div class="badges">{badges.map((b) => <span class={b.accent ? "b free" : "b"}>{b.label}</span>)}</div>
+<slot />
+<p class="place">{place}</p>
+<dl>{rows.map(([dt, dd]) => <div><dt>{dt}</dt><dd>{dd}</dd></div>)}<div><dt>住所</dt><dd><a href={mapUrl} target="_blank" rel="noopener">{address}</a></dd></div><div><dt>最寄りIC</dt><dd>{nearestIc}</dd></div><div><dt>周辺</dt><dd><ul class="nearby">{nearby.map((n) => <li>{n}</li>)}</ul></dd></div><div><dt>料金確認日</dt><dd>{checked}</dd></div><div><dt>高速料金</dt><dd>行き帰りの金額は<a href="/">ここから計算できます</a></dd></div></dl>
+{credit && <p class="credit">{credit}</p>}
+<a href={officialUrl} target="_blank" rel="noopener">{name}の公式ページ</a>
+</div></article>

@@ -1,1 +1,1 @@
-{"dependencies":{"astro":"5.13.10"},"name":"kosoku-ryokin-blog","private":true,"scripts":{"build":"astro build","dev":"astro dev","preview":"astro preview"},"type":"module","version":"0.1.0"}
+{"dependencies":{"@astrojs/mdx":"^4.3.14","astro":"5.13.10"},"name":"kosoku-ryokin-blog","private":true,"scripts":{"build":"astro build","dev":"astro dev","preview":"astro preview"},"type":"module","version":"0.1.0"}

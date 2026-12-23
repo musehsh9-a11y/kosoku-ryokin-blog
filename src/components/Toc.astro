@@ -1,0 +1,11 @@
+---
+// 目次。Astro の headings 情報（render(entry).headings）から生成する。
+// slug は remark-spot-heading が付けた sec-N / spot-N。
+import type { MarkdownHeading } from "astro"
+interface Props {
+  headings: MarkdownHeading[]
+}
+const { headings } = Astro.props
+const items = headings.filter((h) => h.depth === 2 || h.depth === 3)
+---
+<nav class="toc" aria-label="目次"><p class="toc-title">目次</p><ul>{items.map((h) => <li class={`l${h.depth}`}><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></nav>

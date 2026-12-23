@@ -3,8 +3,12 @@
 // 本体のビルドを走らせないための構成。出力は dist/blog/... に置き、
 // URLパスとファイルパスを一致させる（移行前の自前 build.mjs と同じ配置）。
 import { defineConfig } from "astro/config"
+import mdx from "@astrojs/mdx"
+import { remarkSpotHeading } from "./src/lib/remark-spot-heading.mjs"
 
 export default defineConfig({
+  integrations: [mdx()],
+  markdown: { remarkPlugins: [remarkSpotHeading] },
   site: "https://kosoku-ryokin.com",
   outDir: "./dist",
   trailingSlash: "always",

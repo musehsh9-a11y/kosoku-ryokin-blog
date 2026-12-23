@@ -1,17 +1,12 @@
 ---
+import { getCollection } from "astro:content"
 import Layout from "../../layouts/Layout.astro"
-import { SITE } from "../../lib/article.mjs"
-import { loadPosts } from "../../lib/posts.mjs"
+import { SITE } from "../../lib/site.mjs"
 
-const posts = await loadPosts()
-const listBody = `<h1>車旅・無料キャンプ場ブログ</h1>
-<p class="lead">高速料金計算のブログです。車で行ける無料キャンプ場など、車でのお出かけ・車旅に役立つ情報を、自治体などの公式ページで確認してまとめています。</p>
-<div class="post-list">${posts
-  .map(
-    (p) =>
-      `<a href="/blog/${p.slug}/"><time datetime="${p.date}">${p.date}</time><span class="t">${p.title}</span><span class="d">${p.description}</span></a>`,
-  )
-  .join("")}</div>`
+const posts = (await getCollection("blog")).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+)
+const iso = (d: Date) => d.toISOString().slice(0, 10)
 ---
 <Layout
   title="車旅・無料キャンプ場ブログ"
@@ -29,5 +24,7 @@ const listBody = `<h1>車旅・無料キャンプ場ブログ</h1>
   }}
   breadcrumb={`<p class="breadcrumb"><a href="/">高速料金計算</a> › ブログ</p>`}
 >
-<Fragment set:html={listBody} />
+<h1>車旅・無料キャンプ場ブログ</h1>
+<p class="lead">高速料金計算のブログです。車で行ける無料キャンプ場など、車でのお出かけ・車旅に役立つ情報を、自治体などの公式ページで確認してまとめています。</p>
+<div class="post-list">{posts.map((p) => <a href={`/blog/${p.id}/`}><time datetime={iso(p.data.date)}>{iso(p.data.date)}</time><span class="t">{p.data.title}</span><span class="d">{p.data.description}</span></a>)}</div>
 </Layout>

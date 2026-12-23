@@ -1,29 +1,33 @@
 ---
+import { getCollection, render } from "astro:content"
 import Layout from "../../layouts/Layout.astro"
-import { AUTHOR, SITE, processArticle } from "../../lib/article.mjs"
-import { loadArticleHtml, loadPosts } from "../../lib/posts.mjs"
+import Toc from "../../components/Toc.astro"
+import { AUTHOR, SITE } from "../../lib/site.mjs"
 
 export async function getStaticPaths() {
-  const posts = await loadPosts()
-  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }))
+  const posts = await getCollection("blog")
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }))
 }
 
-const { post: p } = Astro.props
-const raw = await loadArticleHtml(p)
-const { body, image } = processArticle(raw, p)
-const canonical = `${SITE}/blog/${p.slug}/`
+const { post } = Astro.props
+const p = post.data
+const { Content, headings } = await render(post)
+const canonical = `${SITE}/blog/${post.id}/`
+const iso = (d: Date) => d.toISOString().slice(0, 10)
+const date = iso(p.date)
+const [y, mo, d] = date.split("-")
 const jsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: p.title,
     description: p.description,
-    datePublished: p.date,
-    dateModified: p.updated ?? p.date,
+    datePublished: date,
+    dateModified: iso(p.updated ?? p.date),
     author: { "@type": "Organization", name: AUTHOR, url: `${SITE}/` },
     publisher: { "@type": "Organization", name: AUTHOR, url: `${SITE}/` },
     mainEntityOfPage: canonical,
-    ...(image ? { image } : {}),
+    ...(p.image ? { image: p.image } : {}),
   },
   {
     "@context": "https://schema.org",
@@ -41,10 +45,14 @@ const jsonLd = [
   description={p.description}
   canonical={canonical}
   ogType="article"
-  image={image}
+  image={p.image}
   jsonLd={jsonLd}
-  published={p.date}
+  published={date}
   breadcrumb={`<p class="breadcrumb"><a href="/">高速料金計算</a> › <a href="/blog/">ブログ</a> › ${p.title}</p>`}
 >
-<Fragment set:html={body} />
+<h1>{p.title}</h1>
+<p class="post-meta">公開日: <time datetime={date}>{y}年{Number(mo)}月{Number(d)}日</time>｜著者: {AUTHOR}</p>
+{p.lead.map((lead) => <p class="lead">{lead}</p>)}
+<Toc headings={headings} />
+<Content />
 </Layout>
