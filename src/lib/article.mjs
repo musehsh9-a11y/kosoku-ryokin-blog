@@ -38,8 +38,10 @@ export function processArticle(raw, p) {
     .join("")}</ul></nav>`
   const [y, mo, d] = p.date.split("-")
   const meta = `<p class="post-meta">公開日: <time datetime="${p.date}">${y}年${Number(mo)}月${Number(d)}日</time>｜著者: ${AUTHOR}</p>`
-  // h1直後に公開日・著者、リード文の直後に目次
+  // h1直後に公開日・著者、目次は <!--toc--> があればそこ、無ければリード文の直後
   body = body.replace(/<\/h1>/, `</h1>\n${meta}`)
-  body = body.replace(/(<p class="lead">[\s\S]*?<\/p>)/, `$1\n${tocHtml}`)
+  body = body.includes("<!--toc-->")
+    ? body.replace("<!--toc-->", tocHtml)
+    : body.replace(/(<p class="lead">[\s\S]*?<\/p>)/, `$1\n${tocHtml}`)
   return { body, image }
 }
