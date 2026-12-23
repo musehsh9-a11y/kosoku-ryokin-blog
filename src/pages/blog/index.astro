@@ -1,0 +1,33 @@
+---
+import Layout from "../../layouts/Layout.astro"
+import { SITE } from "../../lib/article.mjs"
+import { loadPosts } from "../../lib/posts.mjs"
+
+const posts = await loadPosts()
+const listBody = `<h1>車旅・無料キャンプ場ブログ</h1>
+<p class="lead">高速料金計算のブログです。車で行ける無料キャンプ場など、車でのお出かけ・車旅に役立つ情報を、自治体などの公式ページで確認してまとめています。</p>
+<div class="post-list">${posts
+  .map(
+    (p) =>
+      `<a href="/blog/${p.slug}/"><time datetime="${p.date}">${p.date}</time><span class="t">${p.title}</span><span class="d">${p.description}</span></a>`,
+  )
+  .join("")}</div>`
+---
+<Layout
+  title="車旅・無料キャンプ場ブログ"
+  description="高速料金計算のブログ。車で行ける無料キャンプ場など、車でのお出かけ・車旅に役立つ情報を、自治体などの公式ページで確認してまとめています。"
+  ogType="website"
+  canonical={`${SITE}/blog/`}
+  image={`${SITE}/opengraph-image`}
+  jsonLd={{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "高速料金計算", item: `${SITE}/` },
+      { "@type": "ListItem", position: 2, name: "ブログ", item: `${SITE}/blog/` },
+    ],
+  }}
+  breadcrumb={`<p class="breadcrumb"><a href="/">高速料金計算</a> › ブログ</p>`}
+>
+<Fragment set:html={listBody} />
+</Layout>

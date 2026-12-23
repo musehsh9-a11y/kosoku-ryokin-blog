@@ -1,0 +1,11 @@
+---
+import Layout from "../layouts/Layout.astro"
+---
+<Layout
+  title="ページが見つかりません"
+  description="お探しのページは見つかりませんでした。"
+  noindex={true}
+  breadcrumb=""
+>
+<Fragment set:html={`<h1>ページが見つかりません</h1><p class="lead"><a href="/blog/">ブログ一覧</a>へどうぞ。</p>`} />
+</Layout>

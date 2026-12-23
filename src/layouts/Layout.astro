@@ -1,0 +1,84 @@
+---
+// 旧 build.mjs の layout() をそのまま Astro コンポーネントにしたもの。
+// head のメタ・JSON-LD・ヘッダー・フッター・CSS は移行前と同一に保つ。
+// CSS は外部ファイルにせずインラインのまま（ブログWorkerは /blog/* だけを
+// 受け持つため、/_astro/ 配下の資産は配信できない）。
+// head は Astro の要素処理（title/script の巻き上げ）で崩れるため、
+// 旧 layout() と同じ文字列を組み立ててそのまま出す。
+import css from "../styles/global.css?raw"
+import { AUTHOR, GA_ID } from "../lib/article.mjs"
+
+const {
+  title,
+  description,
+  canonical,
+  breadcrumb = "",
+  ogType = "article",
+  noindex = false,
+  image,
+  jsonLd,
+  published,
+} = Astro.props
+
+const head = noindex
+  ? `<meta name="robots" content="noindex">`
+  : `<link rel="canonical" href="${canonical}">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="${ogType}">
+<meta property="og:site_name" content="高速料金計算">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${description}">
+<meta property="og:url" content="${canonical}">${image ? `\n<meta property="og:image" content="${image}">` : ""}${published ? `\n<meta property="article:published_time" content="${published}">\n<meta property="article:author" content="${AUTHOR}">` : ""}
+<meta name="twitter:card" content="${image ? "summary_large_image" : "summary"}">
+<meta name="twitter:title" content="${title}">
+<meta name="twitter:description" content="${description}">${image ? `\n<meta name="twitter:image" content="${image}">` : ""}`
+const ld = jsonLd
+  ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, "\\u003c")}</script>\n`
+  : ""
+const headHtml = `<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${title}｜高速料金計算</title>
+<meta name="description" content="${description}">
+${head}
+<link rel="icon" href="/icon.png">
+${ld}<style>
+${css}</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GA_ID}')</script>
+`
+---
+<!doctype html>
+<html lang="ja"><head set:html={headHtml}></head><body>
+<header>
+<section class="app-strip" aria-label="アプリの紹介"><div class="inner">
+<img src="/icon.png" alt="" width="36" height="36">
+<span class="t"><b>高速料金計算アプリ</b><span>ETC・通常・ガソリン代・割り勘をまとめて計算</span></span>
+<a class="cta" href="https://apps.apple.com/jp/app/id6458345949" target="_blank" rel="noopener noreferrer">アプリを使う ›</a>
+</div></section>
+<div class="site-header"><div class="bar"></div><div class="inner">
+<a class="logo" href="/"><img src="/icon.png" alt="高速料金計算のアイコン" width="40" height="40"><span class="t"><span class="name">高速料金計算</span><span class="sub">ETC・通常料金とガソリン代をまとめて計算</span></span></a>
+<nav aria-label="メインメニュー"><a href="/">料金検索</a><a href="/ic/">IC一覧</a><a href="/blog/">ブログ</a></nav>
+</div></div>
+</header>
+<main>
+<Fragment set:html={breadcrumb} />
+<slot />
+</main>
+<footer><div class="inner">
+<div class="brand"><p class="name">高速料金計算</p>
+<p>表示される料金・距離・所要時間は目安です。実際の料金は走行経路や割引の適用条件によって変わる場合があります。正確な情報は各道路事業者の公式サイトをご確認ください。地名検索にはOpenStreetMap（Nominatim）を利用しています。© OpenStreetMap contributors</p></div>
+<nav aria-label="フッターメニュー"><p class="menu-title">メニュー</p><ul>
+<li><a href="/">高速料金を計算する</a></li>
+<li><a href="/ic/">主要ICの料金一覧</a></li>
+<li><a href="/city/">都市別の高速料金</a></li>
+<li><a href="/guide/">ETC割引・高速料金の解説記事</a></li>
+<li><a href="/blog/">車旅・無料キャンプ場ブログ</a></li>
+<li><a href="/widget/">料金計算ウィジェット（無料埋め込み）</a></li>
+<li><a href="/about/">運営者情報・出典・免責事項</a></li>
+<li><a href="/privacy/">プライバシーポリシー</a></li>
+<li><a href="/legal/terms/">高速料金API 利用規約</a></li>
+<li><a href="/legal/tokushoho/">特定商取引法に基づく表記</a></li>
+</ul></nav>
+</div>
+<div class="copy"><p>© 高速料金計算</p></div></footer>
+</body></html>

@@ -1,0 +1,50 @@
+---
+import Layout from "../../layouts/Layout.astro"
+import { AUTHOR, SITE, processArticle } from "../../lib/article.mjs"
+import { loadArticleHtml, loadPosts } from "../../lib/posts.mjs"
+
+export async function getStaticPaths() {
+  const posts = await loadPosts()
+  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }))
+}
+
+const { post: p } = Astro.props
+const raw = await loadArticleHtml(p)
+const { body, image } = processArticle(raw, p)
+const canonical = `${SITE}/blog/${p.slug}/`
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: p.title,
+    description: p.description,
+    datePublished: p.date,
+    dateModified: p.updated ?? p.date,
+    author: { "@type": "Organization", name: AUTHOR, url: `${SITE}/` },
+    publisher: { "@type": "Organization", name: AUTHOR, url: `${SITE}/` },
+    mainEntityOfPage: canonical,
+    ...(image ? { image } : {}),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "高速料金計算", item: `${SITE}/` },
+      { "@type": "ListItem", position: 2, name: "ブログ", item: `${SITE}/blog/` },
+      { "@type": "ListItem", position: 3, name: p.title, item: canonical },
+    ],
+  },
+]
+---
+<Layout
+  title={p.title}
+  description={p.description}
+  canonical={canonical}
+  ogType="article"
+  image={image}
+  jsonLd={jsonLd}
+  published={p.date}
+  breadcrumb={`<p class="breadcrumb"><a href="/">高速料金計算</a> › <a href="/blog/">ブログ</a> › ${p.title}</p>`}
+>
+<Fragment set:html={body} />
+</Layout>
