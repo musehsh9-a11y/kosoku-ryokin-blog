@@ -12,6 +12,8 @@ const posts = JSON.parse(await readFile("posts.json", "utf8"))
 const css = `
 *{box-sizing:border-box}body{margin:0;background:#f7f8fa;color:#1e293b;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
 /* ヘッダー・フッターは本体 routesearch-web の site-shell.tsx と同じ見た目 */
+/* 本体と同じ display:contents。これがないと sticky が header の高さ内に閉じ込められて追従しない */
+header{display:contents}
 .app-strip{position:sticky;top:0;z-index:40;border-bottom:1px solid #e2e8f0;background:#fff}
 .app-strip .inner{max-width:1024px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:12px}
 .app-strip img{width:36px;height:36px;flex:none;border-radius:4px}
