@@ -5,7 +5,6 @@ interface Item {
   label: string
   big: string
   /** カウントアップ対象の数値。big の先頭の数字部分と一致させる */
-  count?: number
   lines: string[]
   note?: string
   accent?: boolean
@@ -25,11 +24,11 @@ const segments = (bar: [number, number][]) =>
         ],
   )
 ---
-<div class="dc-compare dc-reveal">
+<div class="dc-compare">
   {items.map((it) => (
     <div class={it.accent ? "dc-card dc-accent" : "dc-card"}>
       <p class="dc-label">{it.label}</p>
-      <p class="dc-big">{it.count != null ? <span data-count={it.count}>{it.big}</span> : it.big}</p>
+      <p class="dc-big">{it.big}</p>
       {it.bar && (
         <div class="dc-timebar" aria-hidden="true">
           {segments(it.bar).map((s) => (

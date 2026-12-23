@@ -3,7 +3,6 @@
 interface Item {
   title: string
   big: string
-  count?: number
   lines: string[]
 }
 interface Props {
@@ -11,11 +10,11 @@ interface Props {
 }
 const { items } = Astro.props
 ---
-<div class="dc-grid dc-reveal">
+<div class="dc-grid">
   {items.map((it) => (
     <div class="dc-card">
       <p class="dc-label">{it.title}</p>
-      <p class="dc-big dc-big-sm">{it.count != null ? <span data-count={it.count}>{it.big}</span> : it.big}</p>
+      <p class="dc-big dc-big-sm">{it.big}</p>
       {it.lines.map((l) => <p class="dc-line">{l}</p>)}
     </div>
   ))}

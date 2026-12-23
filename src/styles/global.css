@@ -97,13 +97,3 @@ main th{background:#f1f5f9;color:#0f2a52}
 .dc-info dl{margin:8px 0 0}
 .dc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}
 @media(max-width:479px){.dc-compare,.dc-grid{grid-template-columns:1fr}}
-/* 控えめなアニメーション: スクロールでフェードイン、バーが伸びる。対応ブラウザのみ、非対応は通常表示 */
-@supports (animation-timeline:view()){
-  .dc-reveal{animation:dc-in linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
-  .dc-timebar-fill,.dc-bar-fill{animation:dc-grow linear both;animation-timeline:view();animation-range:entry 10% entry 60%}
-}
-@keyframes dc-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@keyframes dc-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@media(prefers-reduced-motion:reduce){
-  .dc-reveal,.dc-timebar-fill,.dc-bar-fill{animation:none}
-}

@@ -9,15 +9,14 @@ import CompareCards from "../../components/CompareCards.astro"
 import RowList from "../../components/RowList.astro"
 import InfoCard from "../../components/InfoCard.astro"
 import GridCards from "../../components/GridCards.astro"
-import CountUp from "../../components/CountUp.astro"
 
 <p class="lead">自分の区間がいくらになるかは、<a href="/">料金検索</a>で出発日時を指定して確認できます。</p>
 
 ## まず結論：走り方で効く割引が決まる
 
 <RowList rows={[
-  { left: "夜通し長距離", right: "深夜割引 30%", count: 30 },
-  { left: "土日レジャー", right: "休日割引 30%", count: 30 },
+  { left: "夜通し長距離", right: "深夜割引 30%" },
+  { left: "土日レジャー", right: "休日割引 30%" },
   { left: "平日通勤", right: "平日朝夕 約30〜50%還元" },
   { left: "いつでも", right: "ETCマイレージ" },
 ]} />
@@ -51,16 +50,16 @@ import CountUp from "../../components/CountUp.astro"
 長距離割引も同じ日に拡充（NEXCO対距離区間のみ）。
 
 <RowList rows={[
-  { left: "400〜600km", right: "40%", count: 40, bar: 80 },
-  { left: "600〜800km", right: "45%", count: 45, bar: 90 },
-  { left: "800km超", right: "50%", count: 50, bar: 100 },
+  { left: "400〜600km", right: "40%", bar: 80 },
+  { left: "600〜800km", right: "45%", bar: 90 },
+  { left: "800km超", right: "50%", bar: 100 },
 ]} />
 
 詳しくは[深夜割引のガイド](/guide/midnight-discount/)と[NEXCO東日本の公式ページ](https://www.driveplaza.com/etc/dis/etc_dis_night/)へ。
 
 ## 休日割引：土日祝でも付かない日がある
 
-<InfoCard big="30%OFF" count={30} bigLabel="土日祝・地方部のみ" rows={[
+<InfoCard big="30%OFF" bigLabel="土日祝・地方部のみ" rows={[
   ["対象", "普通車・軽自動車など"],
   ["判定", "入口か出口のどちらかが土日祝なら対象（またぐ走行も対象）"],
   ["対象外", "東京・大阪近郊、名二環・第二神明・第二阪奈・沖縄自動車道・関門トンネル"],
@@ -71,7 +70,7 @@ import CountUp from "../../components/CountUp.astro"
 
 ## 平日朝夕割引：通勤する人だけ得する還元
 
-<InfoCard big="約50%還元" count={50} bigLabel="月10回以上（月5〜9回は約30%、4回以下はなし）" rows={[
+<InfoCard big="約50%還元" bigLabel="月10回以上（月5〜9回は約30%、4回以下はなし）" rows={[
   ["対象", "平日6時〜9時・17時〜20時（入口か出口が時間帯内）、全車種、地方部のみ"],
   ["上限", "最大100km相当分まで。朝・夕それぞれ最初の1回だけ数える"],
   ["登録", "ETCマイレージ登録が必須。還元は翌月20日"],
@@ -90,7 +89,7 @@ import CountUp from "../../components/CountUp.astro"
 ## 都市高速は別ルール
 
 <GridCards items={[
-  { title: "首都高・阪神高速", big: "20%割引", count: 20, lines: ["0時〜4時に入口通過（23時台に入って0時を過ぎても対象外）", "休日割引なし"] },
+  { title: "首都高・阪神高速", big: "20%割引", lines: ["0時〜4時に入口通過（23時台に入って0時を過ぎても対象外）", "休日割引なし"] },
   { title: "名古屋高速", big: "普通車は対象外", lines: ["夜間割引は中型車以上限定", "休日割引は2021年に終了"] },
   { title: "福岡高速・北九州高速", big: "22〜7時", lines: ["夜間早朝割引", "土曜・日祝日の割引あり"] },
   { title: "広島高速", big: "朝夕割引", lines: ["深夜割引なし", "6時〜9時・17時〜20時"] },
@@ -102,7 +101,7 @@ NEXCOの2027年2月4日の変更が都市高速にも及ぶかは、公式で確
 
 <RowList rows={[
   { left: "大口・多頻度割引", right: "最大30%など" },
-  { left: "障がい者割引（事前申請が必要）", right: "50%割引", count: 50 },
+  { left: "障がい者割引（事前申請が必要）", right: "50%割引" },
   { left: "二輪車定率割引", right: "2026年度分は終了" },
 ]} />
 
@@ -117,4 +116,3 @@ NEXCOの2027年2月4日の変更が都市高速にも及ぶかは、公式で確
 
 <p class="lead">関連記事: <a href="/blog/shachuhaku-ok-free-spots/">無料で車中泊できる場所5選</a>／<a href="/blog/michi-no-eki-nap-free-parking/">仮眠・休憩に使える24時間無料駐車の道の駅17選</a>／<a href="/blog/free-campsites-20/">車で行ける無料キャンプ場19選</a></p>
 
-<CountUp />
